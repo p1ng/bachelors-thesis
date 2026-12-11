@@ -1,9 +1,8 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% 
+%%
 \cleardoubleoddpage%  Make sure to start each chapter on a new odd page
 \chapter{Tools under Investigation}
 \label{sec:tools}
-
 
 \section{Tool Selection}
 \label{sec:tools:selection}
@@ -15,7 +14,7 @@ A candidate was considered relevant if it provided disassembly, decompilation, o
 The selection as a whole was intended to cover all three types.
 
 For the practical evaluation, a tool had to run in the Debian virtual machine described in Chapter~5. Availability and licensing were also
-considered, with preference given to editions that could be obtained free of charge. Since the samples were examined with networking disabled, 
+considered, with preference given to editions that could be obtained free of charge. Since the samples were examined with networking disabled,
 the availability of analysis functions under offline conditions was taken into account.
 
 \subsection{Candidates and Selection}
@@ -31,127 +30,124 @@ the sample for which each tool was considered. Several of the tools
 also support formats beyond those used in this evaluation.
 
 \begin{table}[H]
-    \centering
-    \caption{Candidates considered for the practical evaluation}
-    \label{tab:tool-selection}
-    \small
-    \begin{tabularx}{\linewidth}{@{}lllX@{}}
-        \toprule
-        Tool & Input type & Decision & Reason \\
-        \midrule
-        Ghidra & Native & Selected &
-            Combines disassembly, decompilation, and graph views for
-            examining the control flow of native functions
-            \cite{bib:ghidra_readme}. \\
+  \centering
+  \caption{Candidates considered for the practical evaluation}
+  \label{tab:tool-selection}
+  \small
+  \begin{tabularx}{\linewidth}{@{}lllX@{}}
+    \toprule
+    Tool & Input type & Decision & Reason \\
+    \midrule
+    Ghidra & Native & Selected &
+    Combines disassembly, decompilation, and graph views for
+    examining the control flow of native functions
+    \cite{bib:ghidra_readme}. \\
 
-        Binary Ninja Free & Native & Selected &
-            Provides a locally running analysis tool for x86 and
-            x86-64, allowing comparison with Ghidra and Cutter on
-            the same native samples \cite{bib:binaryninja_dl}. \\
+    Binary Ninja Free & Native & Selected &
+    Provides a locally running analysis tool for x86 and
+    x86-64, allowing comparison with Ghidra and Cutter on
+    the same native samples \cite{bib:binaryninja_dl}. \\
 
-        Cutter & Native & Selected &
-            Provides a graphical workflow for inspecting functions
-            and control flow using the Rizin analysis engine
-            \cite{bib:cutter_hp}. \\
+    Cutter & Native & Selected &
+    Provides a graphical workflow for inspecting functions
+    and control flow using the Rizin analysis engine
+    \cite{bib:cutter_hp}. \\
 
-        Rizin CLI & Native & Excluded &
-            Cutter was chosen as the interface to Rizin. A separate
-            evaluation of the command-line interface would primarily
-            address how the same engine is used through a different
-            interface \cite{bib:rizin}. \\
+    Rizin CLI & Native & Excluded &
+    Cutter was chosen as the interface to Rizin. A separate
+    evaluation of the command-line interface would primarily
+    address how the same engine is used through a different
+    interface \cite{bib:rizin}. \\
 
-        IDA Free & Native & Excluded &
-            Supports x86 disassembly. Its decompiler requires a cloud
-            service, making decompilation unavailable in the isolated
-            analysis environment \cite{bib:ida_free}. \\
+    IDA Free & Native & Excluded &
+    Supports x86 disassembly. Its decompiler requires a cloud
+    service, making decompilation unavailable in the isolated
+    analysis environment \cite{bib:ida_free}. \\
 
-        IDA Pro & Native & Excluded &
-            Hex-Rays offers academic licensing for IDA Pro~\cite{bib:ida_academic}.
-            The evaluation focused on alternatives that individual users can
-            obtain free of charge. \\
+    IDA Pro & Native & Excluded &
+    Hex-Rays offers academic licensing for IDA Pro~\cite{bib:ida_academic}.
+    The evaluation focused on alternatives that individual users can
+    obtain free of charge. \\
 
-        \midrule
-        Bytecode Viewer & Java & Selected &
-            Opens JAR archives and provides both bytecode inspection
-            and a choice of decompilers for examining the synthetic Java
-            sample \cite{bib:bytecode_viewer_github}. \\
+    \midrule
+    Bytecode Viewer & Java & Selected &
+    Opens JAR archives and provides both bytecode inspection
+    and a choice of decompilers for examining the synthetic Java
+    sample \cite{bib:bytecode_viewer_github}. \\
 
-        JD-GUI & Java & Selected &
-            Provides a standalone interface for browsing reconstructed
-            classes, methods, and fields. It offers a second workflow
-            for examining the same Java sample \cite{bib:jdgui_github}. \\
+    JD-GUI & Java & Selected &
+    Provides a standalone interface for browsing reconstructed
+    classes, methods, and fields. It offers a second workflow
+    for examining the same Java sample \cite{bib:jdgui_github}. \\
 
-        \midrule
-        ILSpy & .NET & Selected &
-            Provides a Linux desktop interface for browsing .NET
-            assemblies and reconstructing C\# code, allowing the
-            validator's methods to be compared with their source
-            \cite{bib:ilspy}. \\
+    \midrule
+    ILSpy & .NET & Selected &
+    Provides a Linux desktop interface for browsing .NET
+    assemblies and reconstructing C\# code, allowing the
+    validator's methods to be compared with their source
+    \cite{bib:ilspy}. \\
 
-        dotPeek & .NET & Excluded &
-            Provides .NET assembly browsing and decompilation, but
-            its standalone application is distributed for Windows \cite{bib:dotpeek}.
-            The practical evaluation uses Debian. \\
-        \bottomrule
-    \end{tabularx}
+    dotPeek & .NET & Excluded &
+    Provides .NET assembly browsing and decompilation, but
+    its standalone application is distributed for Windows \cite{bib:dotpeek}.
+    The practical evaluation uses Debian. \\
+    \bottomrule
+  \end{tabularx}
 \end{table}
-
 
 \section{Ghidra}
 \label{sec:tools:ghidra}
-Ghidra is, not just a tool, but a reverse engineering framework, developed and publicly released by the National Security Agency (NSA) in 2019 to support 
-cybersecurity professionals, researchers, and educators. According to the NSA, the tool was designed to address complex software analysis challenges by providing a 
-comprehensive suite of capabilities including disassembly, decompilation, debugging, and collaborative reverse engineering across multiple platforms. 
-Its public release aimed to strengthen cybersecurity education, improve accessibility to advanced reverse engineering tools, and support malware analysis and vulnerability research. 
+Ghidra is, not just a tool, but a reverse engineering framework, developed and publicly released by the National Security Agency (NSA) in 2019 to support
+cybersecurity professionals, researchers, and educators. According to the NSA, the tool was designed to address complex software analysis challenges by providing a
+comprehensive suite of capabilities including disassembly, decompilation, debugging, and collaborative reverse engineering across multiple platforms.
+Its public release aimed to strengthen cybersecurity education, improve accessibility to advanced reverse engineering tools, and support malware analysis and vulnerability research.
 By making Ghidra freely available, the NSA positioned it as a significant resource for both professional analysts and academic environments.
 
 \section{Binary Ninja}
 \label{sec:tools:binaryninja}
-Binary Ninja is a static reverse engineering platform developed by Vector 35, a US-based company specialising in reverse engineering tools. 
-The software originated from a private tool developed for use by a Capture the Flag (CTF) team. Vector 35 was subsequently founded to rebuild the tool as a commercial product 
-\cite{bib:binaryninja_faq}. The original Python prototype was released under the GNU General Public License version 2, but it does not share source code with the current implementation 
+Binary Ninja is a static reverse engineering platform developed by Vector 35, a US-based company specialising in reverse engineering tools.
+The software originated from a private tool developed for use by a Capture the Flag (CTF) team. Vector 35 was subsequently founded to rebuild the tool as a commercial product
+\cite{bib:binaryninja_faq}. The original Python prototype was released under the GNU General Public License version 2, but it does not share source code with the current implementation
 \cite{bib:binaryninja_faq}.
 
-The current version of Binary Ninja is proprietary software, although several components of the platform are available as open-source projects. These include its public API, 
-debugger, and architecture definitions. Binary Ninja is offered in multiple editions, including a functionally restricted free edition and several paid editions intended for personal, 
+The current version of Binary Ninja is proprietary software, although several components of the platform are available as open-source projects. These include its public API,
+debugger, and architecture definitions. Binary Ninja is offered in multiple editions, including a functionally restricted free edition and several paid editions intended for personal,
 commercial, and enterprise use \cite{bib:binaryninja_faq}. The desktop application supports Linux, macOS, and Windows.
-
 
 \section{Cutter (Rizin GUI)}
 \label{sec:tools:cutter}
-Cutter is a free and open-source reverse engineering platform that provides a graphical user interface for the Rizin reverse engineering framework. 
-It is implemented in C++ using the Qt application framework and is available for Linux, macOS, and Windows \cite{bib:cutter}. Rizin serves as Cutter's core analysis engine, 
+Cutter is a free and open-source reverse engineering platform that provides a graphical user interface for the Rizin reverse engineering framework.
+It is implemented in C++ using the Qt application framework and is available for Linux, macOS, and Windows \cite{bib:cutter}. Rizin serves as Cutter's core analysis engine,
 while Cutter presents its functionality through a graphical and customizable user interface.
 
-The project aims to make the extensive functionality of Rizin more accessible without requiring users to interact exclusively with its command-line interface. Nevertheless, 
-Cutter also includes an integrated terminal through which Rizin commands can be executed directly. As both Cutter and Rizin are open-source projects, their source code can be inspected, 
+The project aims to make the extensive functionality of Rizin more accessible without requiring users to interact exclusively with its command-line interface. Nevertheless,
+Cutter also includes an integrated terminal through which Rizin commands can be executed directly. As both Cutter and Rizin are open-source projects, their source code can be inspected,
 modified, and extended by the community.
 
 \section{Bytecode Viewer}
 \label{sec:tools:bytecode-viewer}
-Bytecode Viewer is a free and open-source Java and Android reverse-engineering suite released under the GNU General Public License version 3. It provides a graphical interface 
-for inspecting and decompiling compiled Java classes and archives. Files can be opened through the application or imported by drag and drop, and supported formats include individual 
+Bytecode Viewer is a free and open-source Java and Android reverse-engineering suite released under the GNU General Public License version 3. It provides a graphical interface
+for inspecting and decompiling compiled Java classes and archives. Files can be opened through the application or imported by drag and drop, and supported formats include individual
 class files, JAR and WAR archives, as well as several Android formats \cite{bib:bytecode_viewer_github}.
 
-Rather than relying on a single decompilation engine, Bytecode Viewer integrates several Java decompilers, including CFR, Procyon, FernFlower, Krakatau, JADX, and JD-GUI. 
-It also provides bytecode disassemblers, search functionality, resource navigation, and configurable viewing panes that can display the output of up to three decompilers side 
+Rather than relying on a single decompilation engine, Bytecode Viewer integrates several Java decompilers, including CFR, Procyon, FernFlower, Krakatau, JADX, and JD-GUI.
+It also provides bytecode disassemblers, search functionality, resource navigation, and configurable viewing panes that can display the output of up to three decompilers side
 by side \cite{bib:bytecode_viewer_github}. For the practical evaluation in this thesis, FernFlower was selected as the decompilation engine and used consistently with its default configuration.
 
-Bytecode Viewer was included in this comparison to complement ILSpy with a tool designed for examining Java bytecode. Java applications and individual Java components may be 
-encountered during malware analysis, making support for class files and JAR archives relevant to static analysis. Its integration of several decompilation and inspection components 
+Bytecode Viewer was included in this comparison to complement ILSpy with a tool designed for examining Java bytecode. Java applications and individual Java components may be
+encountered during malware analysis, making support for class files and JAR archives relevant to static analysis. Its integration of several decompilation and inspection components
 additionally distinguishes Bytecode Viewer from standalone decompilers that provide only reconstructed source code.
 
 \section{ILSpy}
 \label{sec:tools:ilspy}
-ILSpy is a free and open-source .NET assembly browser and decompiler developed as part of the ICSharpCode project. It is distributed under the MIT License and 
-provides a cross-platform desktop interface for Windows, Linux, and macOS \cite{bib:ilspy}. Its main purpose is the decompilation of .NET assemblies back into C\# source code. 
-In addition to individual classes and methods, ILSpy can decompile entire projects and provides functionality for searching and navigating types, methods, and properties, 
+ILSpy is a free and open-source .NET assembly browser and decompiler developed as part of the ICSharpCode project. It is distributed under the MIT License and
+provides a cross-platform desktop interface for Windows, Linux, and macOS \cite{bib:ilspy}. Its main purpose is the decompilation of .NET assemblies back into C\# source code.
+In addition to individual classes and methods, ILSpy can decompile entire projects and provides functionality for searching and navigating types, methods, and properties,
 as well as inspecting assembly metadata \cite{bib:ilspy}.
 
-ILSpy was included in this comparison because .NET and C\# are also relevant in malware analysis. Malware samples may be written entirely in C\#, while others contain individual 
-stages or components implemented as .NET assemblies. In such cases, a specialized .NET decompiler can provide significantly more useful high level output than a general purpose 
+ILSpy was included in this comparison because .NET and C\# are also relevant in malware analysis. Malware samples may be written entirely in C\#, while others contain individual
+stages or components implemented as .NET assemblies. In such cases, a specialized .NET decompiler can provide significantly more useful high level output than a general purpose
 native-code reverse engineering tool.
 
-
-%% 
+%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

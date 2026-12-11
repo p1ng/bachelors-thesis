@@ -1,40 +1,37 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% 
+%%
 \cleardoubleoddpage
 \chapter{Introduction}
 \label{sec:introduction}
 
-
 \section{Motivation}
 \label{sec:introduction:motivation}
 
-As malware-assisted cybercrime continues to rise, the need for reliable tools and structured procedures to understand and mitigate malicious software grows accordingly. 
-Static code analysis plays a crucial role in this process: it enables analysts to examine the internal logic of a program without executing it, 
+As malware-assisted cybercrime continues to rise, the need for reliable tools and structured procedures to understand and mitigate malicious software grows accordingly.
+Static code analysis plays a crucial role in this process: it enables analysts to examine the internal logic of a program without executing it,
 making it a safe and effective first step in incident response and threat intelligence.
 
-However, static analysis tools differ significantly in their capabilities and design philosophies. Some are optimized for analyzing .NET or Java applications, 
-others originated as hexadecimal editors that evolved through community-driven development, and some were created by major intelligence agencies with 
-decades of reverse engineering expertise. Despite this diversity, these tools share a common characteristic: they are freely available and widely used, 
+However, static analysis tools differ significantly in their capabilities and design philosophies. Some are optimized for analyzing .NET or Java applications,
+others originated as hexadecimal editors that evolved through community-driven development, and some were created by major intelligence agencies with
+decades of reverse engineering expertise. Despite this diversity, these tools share a common characteristic: they are freely available and widely used,
 yet their practical differences are often not systematically documented.
 
-This thesis is motivated by the need to clarify which tools are best suited for different analysis scenarios, enabling practitioners to make informed decisions 
+This thesis is motivated by the need to clarify which tools are best suited for different analysis scenarios, enabling practitioners to make informed decisions
 and ultimately improving the quality and efficiency of malware investigations.
-
-
 
 \section{Objectives and Approach}
 \label{sec:introduction:objectives}
 
-This thesis investigates how freely accessible reverse engineering tools support the static analysis of native executables, Java bytecode, and .NET assemblies. 
-It examines what information an analyst can recover from a compiled program and how the tools present that information. Chapter 3 describes the tool selection 
+This thesis investigates how freely accessible reverse engineering tools support the static analysis of native executables, Java bytecode, and .NET assemblies.
+It examines what information an analyst can recover from a compiled program and how the tools present that information. Chapter 3 describes the tool selection
 and the criteria used to determine which candidates are evaluated.
 
-The comparison considers installation and configuration effort, usability, supported file formats, and the correctness and readability of the analysis output. 
-Depending on the input format, the tasks include locating strings and their uses, inspecting imports or assembly metadata, identifying functions or methods, 
-following cross-references, and interpreting control-flow graphs and decompiled code. Three implementations of an IBAN validator provide known source code against 
+The comparison considers installation and configuration effort, usability, supported file formats, and the correctness and readability of the analysis output.
+Depending on the input format, the tasks include locating strings and their uses, inspecting imports or assembly metadata, identifying functions or methods,
+following cross-references, and interpreting control-flow graphs and decompiled code. Three implementations of an IBAN validator provide known source code against
 which the recovered program logic can be compared. A WannaCry executable provides a separate case study for the native-code tools.
 
-All practical analyses are performed in a Debian 13 virtual machine hosted in Oracle VirtualBox. The samples are examined without execution. 
+All practical analyses are performed in a Debian 13 virtual machine hosted in Oracle VirtualBox. The samples are examined without execution.
 Section 5.1 describes the environment and isolation measures.
 
 %\section{Outline}
@@ -58,6 +55,5 @@ Section 5.1 describes the environment and isolation measures.
 %
 %Finally, Chapter 8 concludes the thesis and summarizes the main findings, provides recommendations, and is followed by suggestions for future work.
 
-
-%% 
+%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

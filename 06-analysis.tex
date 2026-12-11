@@ -18,10 +18,24 @@ environment and operated without problems. No administrative privileges or addit
 immediately after extraction, and the complete setup process took only a few minutes. Apart from the requirement for an existing Java runtime, the installation
 process was straightforward.
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{images/ghidra_start.png}
+  \caption{First start of Ghidra.}
+  \label{fig:ghidra_start}
+\end{figure}
+
 To verify the setup, a new Ghidra project was created and a harmless synthetic sample was imported by dragging the file into the project window.
 The sample was then opened and analysed using the default analysis configuration, with all initially enabled analysis options retained. Import and automatic
 analysis completed without errors. Overall, Ghidra provided a simple setup procedure consisting only of downloading and extracting the archive before launching
 the application.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{images/ghidra_loaded.png}
+  \caption{Ghidra GUI with a loaded binary.}
+  \label{fig:ghidra_loaded}
+\end{figure}
 
 \subsection{Analysis of the Synthetic C Sample}
 \label{subsec:analysis:ghidra:synthetic}
@@ -39,6 +53,13 @@ rather than one of the commercially licensed versions. The Linux version was dis
 As with Ghidra, no conventional installation procedure was necessary. After downloading and extracting the archive, the application was started using the
 included \texttt{binaryninja} executable.
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{images/ninja_start.png}
+  \caption{Binary Ninja start-up.}
+  \label{fig:ninja_start}
+\end{figure}
+
 No additional dependencies, administrative privileges, or configuration steps were required. Binary Ninja launched successfully on the first attempt.
 During the initial launch, the application asked whether crash reports should be sent to the developers. It subsequently displayed its interface using a dark
 theme by default. The complete setup process took only a few minutes, and no problems or confusing steps were encountered.
@@ -46,6 +67,13 @@ theme by default. The complete setup process took only a few minutes, and no pro
 The setup was verified by opening a harmless synthetic binary through the application's file-selection dialogue. The file was imported successfully without
 requiring additional configuration. Overall, Binary Ninja Free provided a straightforward setup procedure consisting only of downloading and extracting the
 archive before launching the included executable.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{images/ninja_loaded.png}
+  \caption{Binary Ninja with imported porgram.}
+  \label{fig:ninja_loaded}
+\end{figure}
 
 \subsection{Analysis of the Synthetic C Sample}
 \label{subsec:analysis:binary-ninja:synthetic}
@@ -66,13 +94,34 @@ No additional dependencies, administrative privileges, or configuration steps we
 dialogue offered the option to use the operating system's theme, although the application subsequently opened with a light theme. Apart from this minor
 inconsistency, no problems or confusing steps were encountered. The download itself accounted for most of the time required to make the application operational.
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{images/cutter_start.png}
+  \caption{First start of Cutter.}
+  \label{fig:cutter_start}
+\end{figure}
+
 The setup was verified by selecting and opening a harmless synthetic binary through the file-selection dialogue. Cutter recognized the file and presented a slider
 for selecting the desired analysis level before starting the analysis. This provided a clear and convenient way to control the extent of the initial
 automatic analysis.
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{images/cutter_menu.png}
+  \caption{Cutter file dialogue.}
+  \label{fig:cutter_menu}
+\end{figure}
+
 Overall, the AppImage format made the setup process particularly straightforward because the application could be launched as a self-contained executable
 without installing additional packages. After the executable permission was set, Cutter started directly from the downloaded AppImage and
 successfully imported the synthetic sample.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{images/cutter_loaded.png}
+  \caption{Cutter with a loaded binary.}
+  \label{fig:cutter_loaded}
+\end{figure}
 
 \subsection{Analysis of the Synthetic C Sample}
 \label{subsec:analysis:cutter:synthetic}
@@ -96,8 +145,22 @@ java -jar Bytecode-Viewer-2.13.2.jar
 Apart from a compatible Java runtime, no additional dependencies were required. The application did not require administrative privileges or further configuration
 and launched successfully on the first attempt. Consequently, the complete setup required little time or effort.
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{images/bytecode_viewer_start.png}
+  \caption{First run of Bytecode Viewer.}
+  \label{fig:bytecodeviewer_start}
+\end{figure}
+
 The setup was verified by dragging the synthetic Java sample into the designated drop area of the application. Bytecode Viewer imported the JAR file successfully
 and decompiled its contents within a short period of time.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{images/bytecodeviewer_loaded.png}
+  \caption{Bytecode Viewer with loaded Java porgram.}
+  \label{fig:bytecodeviewer_loaded}
+\end{figure}
 
 Bytecode Viewer was selected as a replacement for JD-GUI, which had initially been intended for the evaluation. During preliminary testing, JD-GUI repeatedly
 produced internal errors when processing the valid synthetic sample. Compiling the sample for older Java target versions, including Java 17, Java 11, and Java 8,

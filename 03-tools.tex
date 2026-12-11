@@ -42,56 +42,56 @@ also support formats beyond those used in this evaluation.
         Ghidra & Native & Selected &
             Combines disassembly, decompilation, and graph views for
             examining the control flow of native functions
-            \cite{ghidra}. \\
+            \cite{bib:ghidra_readme}. \\
 
         Binary Ninja Free & Native & Selected &
             Provides a locally running analysis tool for x86 and
             x86-64, allowing comparison with Ghidra and Cutter on
-            the same native samples \cite{binaryninja-free}. \\
+            the same native samples \cite{bib:binaryninja_dl}. \\
 
         Cutter & Native & Selected &
             Provides a graphical workflow for inspecting functions
             and control flow using the Rizin analysis engine
-            \cite{cutter}. \\
+            \cite{bib:cutter_hp}. \\
 
         Rizin CLI & Native & Excluded &
             Cutter was chosen as the interface to Rizin. A separate
             evaluation of the command-line interface would primarily
             address how the same engine is used through a different
-            interface \cite{rizin,cutter}. \\
+            interface \cite{bib:rizin}. \\
 
         IDA Free & Native & Open &
             Supports x86 disassembly. Its decompiler requires a cloud
             service, making decompilation unavailable in the isolated
-            analysis environment \cite{ida-free}. \\
+            analysis environment \cite{bib:ida_free}. \\
 
-        IDA Pro & Native & Open &
-            Academic licensing is available. Suitability for this
-            evaluation depends on access to a licence that includes
-            the relevant local decompiler \cite{ida-academic}. \\
+        IDA Pro & Native & Excluded &
+            Hex-Rays offers academic licensing for IDA Pro~\cite{bib:ida_academic}.
+            The evaluation focused on alternatives that individual users can
+            obtain free of charge. \\
 
         \midrule
         Bytecode Viewer & Java & Selected &
             Opens JAR archives and provides both bytecode inspection
-            and a choice of decompilers for examining the Java
-            validator \cite{bytecode-viewer}. \\
+            and a choice of decompilers for examining the synthetic Java
+            sample \cite{bib:bytecode_viewer_github}. \\
 
         JD-GUI & Java & Selected &
             Provides a standalone interface for browsing reconstructed
             classes, methods, and fields. It offers a second workflow
-            for examining the same Java sample \cite{jd-gui}. \\
+            for examining the same Java sample \cite{bib:jdgui_github}. \\
 
         \midrule
         ILSpy & .NET & Selected &
             Provides a Linux desktop interface for browsing .NET
             assemblies and reconstructing C\# code, allowing the
             validator's methods to be compared with their source
-            \cite{ilspy}. \\
+            \cite{bib:ilspy}. \\
 
         dotPeek & .NET & Excluded &
             Provides .NET assembly browsing and decompilation, but
-            its standalone application is distributed for Windows.
-            The practical evaluation uses Debian \cite{dotpeek}. \\
+            its standalone application is distributed for Windows \cite{bib:dotpeek}.
+            The practical evaluation uses Debian. \\
         \bottomrule
     \end{tabularx}
 \end{table}

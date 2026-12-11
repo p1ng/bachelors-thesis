@@ -11,17 +11,19 @@
 Reverse engineering aims to understand the internal behavior and structure of a program in the absence of its source code. 
 This can be achieved either by closely observing a program during execution or, as demonstrated in this thesis, by statically analyzing the compiled binary itself.
 
-In the case of compiled software, analysis begins with machine code, which represents the lowest level of abstraction. 
-This machine code can be translated into assembly instructions, making the program logic more accessible to human analysts, as directly interpreting 
-raw hexadecimal representations is impractical. Some analysis tools go a step further and attempt to reconstruct assembly instructions into higher-level source code, 
-typically resembling the C programming language. While this reconstructed code is rarely identical to the original source, it often provides a functional approximation 
-of the program's logic. The limitations of this process stem from compiler optimizations, which can significantly alter control flow and data structures, as well as 
-from the fact that not all programs are originally written in C.
+For native executables, a disassembler decodes machine instructions into assembly language. A decompiler may also translate the effects of those instructions into 
+an intermediate representation (IR). Ghidra, for example, uses p-code to describe operations independently of the original processor instruction set. A control-flow graph 
+(CFG) represents basic blocks and the possible transfers of control between them. An analyst can inspect this graph directly, for example to determine which branch leads to 
+an error return. At a higher level, an abstract syntax tree (AST) represents the nesting of expressions and statements. These representations describe different aspects of 
+a program and help explain how a decompiler can recover loops, conditions, and expressions from lower-level operations. The exact representations and the views available to 
+the analyst depend on the tool.
 
 This thesis focuses on the static analysis of malware. In this context, reverse engineering is typically an expected and deliberately hindered activity. 
 Malware authors frequently employ techniques designed to obstruct analysis and conceal malicious behavior. These techniques include, but are not limited to, 
 control-flow obfuscation, encrypted execution stages, delayed payload execution, communication with remote command-and-control servers, and the use of executable packers. 
-These methods are addressed in more detail later in this work.
+One example is control-flow flattening using a finite-state dispatcher. A state variable determines which block executes next. A block can update that variable and return 
+control to the dispatcher. In a control-flow graph, several blocks may therefore appear to return to the same decision point. To reconstruct their logical order, the analyst 
+must also examine how the state variable changes.
 
 Despite these challenges, understanding malware behavior is of critical importance. Identifying persistence mechanisms enables effective removal of infections, 
 while analyzing command-and-control communication is essential when investigating botnets. Furthermore, reconstructing payload logic supports incident response efforts 

@@ -166,6 +166,23 @@
 \usepackage{tabularx}
 \usepackage{float}
 
+\usepackage{fontspec}
+
+\setmonofont{IosevkaFixed}[
+  Path = fonts/,
+  Extension = .ttf,
+  UprightFont = *-Regular,
+  BoldFont = *-Bold,
+  ItalicFont = *-Italic,
+  BoldItalicFont = *-BoldItalic,
+  Scale = MatchLowercase
+]
+
+% needed for Iosevka
+\makeatletter
+\renewcommand{\jkureport@verbfamily}{\ttfamily}
+\makeatother
+
 %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 

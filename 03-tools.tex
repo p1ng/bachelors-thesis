@@ -5,21 +5,97 @@
 \label{sec:tools}
 
 
-\section{Selection Criteria}
-\label{sec:tools:criteria}
+\section{Tool Selection}
+\label{sec:tools:selection}
 
-A big consideration of the tool selection was the availability and accessibility of the tools themselves. Programs like IDA Pro were excluded for the financial hurdle that they present. 
-Preference was given to tools that are readily obtainable and usable in a standard analysis environment.
+\subsection{Selection Criteria}
+\label{sec:tools:selection:criteria}
+The selection considered three types of input represented in the test dataset: native executables, Java bytecode, and .NET assemblies.
+A candidate was considered relevant if it provided disassembly, decompilation, or both for at least one of these input types.
+The selection as a whole was intended to cover all three types.
 
-Static analysis tools that are used for managed code programs were also selected, simply because malware is not only written in languages that compile to machine code. 
-This ensures that different types of compiled programs, including those targeting virtual machines such as the Java Virtual Machine or the .NET runtime, are represented in the evaluation.
+For the practical evaluation, a tool had to run in the Debian virtual machine described in Chapter~5. Availability and licensing were also
+considered, with preference given to editions that could be obtained free of charge. Since the samples were examined with networking disabled, 
+the availability of analysis functions under offline conditions was taken into account.
 
-The selected tools are widely used within the reverse engineering community. Established tools with active user bases and ongoing development were preferred, 
-as they are more likely to be encountered in real world analysis scenarios.
+\subsection{Candidates and Selection}
+\label{sec:tools:selection:candidates}
 
-Finally, the tools were selected based on their suitability for static analysis tasks. Each tool provides functionality for disassembly, decompilation, or both, 
-and supports workflows relevant to malware analysis. Together, these criteria ensure that the selected tools provide a balanced and practical foundation 
-for the comparative evaluation conducted in this thesis.
+% TODO: Explain how and when tools were found. Give new dates :S
+% also: add citations
+
+Table~\ref{tab:tool-selection} summarises the candidates considered
+under the criteria defined in
+Section~\ref{sec:tools:selection:criteria}. The input type refers to
+the sample for which each tool was considered. Several of the tools
+also support formats beyond those used in this evaluation.
+
+\begin{table}[H]
+    \centering
+    \caption{Candidates considered for the practical evaluation}
+    \label{tab:tool-selection}
+    \small
+    \begin{tabularx}{\linewidth}{@{}lllX@{}}
+        \toprule
+        Tool & Input type & Decision & Reason \\
+        \midrule
+        Ghidra & Native & Selected &
+            Combines disassembly, decompilation, and graph views for
+            examining the control flow of native functions
+            \cite{ghidra}. \\
+
+        Binary Ninja Free & Native & Selected &
+            Provides a locally running analysis tool for x86 and
+            x86-64, allowing comparison with Ghidra and Cutter on
+            the same native samples \cite{binaryninja-free}. \\
+
+        Cutter & Native & Selected &
+            Provides a graphical workflow for inspecting functions
+            and control flow using the Rizin analysis engine
+            \cite{cutter}. \\
+
+        Rizin CLI & Native & Excluded &
+            Cutter was chosen as the interface to Rizin. A separate
+            evaluation of the command-line interface would primarily
+            address how the same engine is used through a different
+            interface \cite{rizin,cutter}. \\
+
+        IDA Free & Native & Open &
+            Supports x86 disassembly. Its decompiler requires a cloud
+            service, making decompilation unavailable in the isolated
+            analysis environment \cite{ida-free}. \\
+
+        IDA Pro & Native & Open &
+            Academic licensing is available. Suitability for this
+            evaluation depends on access to a licence that includes
+            the relevant local decompiler \cite{ida-academic}. \\
+
+        \midrule
+        Bytecode Viewer & Java & Selected &
+            Opens JAR archives and provides both bytecode inspection
+            and a choice of decompilers for examining the Java
+            validator \cite{bytecode-viewer}. \\
+
+        JD-GUI & Java & Selected &
+            Provides a standalone interface for browsing reconstructed
+            classes, methods, and fields. It offers a second workflow
+            for examining the same Java sample \cite{jd-gui}. \\
+
+        \midrule
+        ILSpy & .NET & Selected &
+            Provides a Linux desktop interface for browsing .NET
+            assemblies and reconstructing C\# code, allowing the
+            validator's methods to be compared with their source
+            \cite{ilspy}. \\
+
+        dotPeek & .NET & Excluded &
+            Provides .NET assembly browsing and decompilation, but
+            its standalone application is distributed for Windows.
+            The practical evaluation uses Debian \cite{dotpeek}. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
 
 \section{Ghidra}
 \label{sec:tools:ghidra}
